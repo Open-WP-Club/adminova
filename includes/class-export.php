@@ -4,8 +4,12 @@ defined( 'ABSPATH' ) || exit;
 // Bulk action "Export to CSV" for the selected orders.
 class Adminova_Export {
 	public static function hooks(): void {
-		Adminova_Bulk::register( 'adminova_export', __( 'Export to CSV', 'adminova' ) );
+		add_action( 'init', array( self::class, 'register_bulk_action' ) );
 		add_action( 'admin_post_adminova_export', array( self::class, 'download' ) );
+	}
+
+	public static function register_bulk_action(): void {
+		Adminova_Bulk::register( 'adminova_export', __( 'Export to CSV', 'adminova' ) );
 	}
 
 	// Spreadsheet apps run cells starting with = + - @ as formulas; a leading quote defuses them.

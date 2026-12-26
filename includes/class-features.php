@@ -54,7 +54,7 @@ class Adminova_Features {
 		}
 		$out = array();
 		foreach ( array_keys( self::DEFAULTS ) as $slug ) {
-			$out[ $slug ] = isset( $input[ $slug ] );
+			$out[ $slug ] = ! empty( $input[ $slug ] );
 		}
 		return $out;
 	}

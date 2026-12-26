@@ -24,6 +24,11 @@ final class FeaturesTest extends TestCase {
 		$this->assertSame(array_keys(Adminova_Features::DEFAULTS), array_keys($out));
 	}
 
+	public function test_sanitizing_twice_preserves_disabled_features(): void {
+		$once = Adminova_Features::sanitize(['dashboard' => '1']);
+		$this->assertSame($once, Adminova_Features::sanitize($once));
+	}
+
 	public function test_unknown_keys_are_dropped(): void {
 		$this->assertArrayNotHasKey('evil', Adminova_Features::sanitize(['evil' => '1']));
 	}

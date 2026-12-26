@@ -58,6 +58,35 @@ class Adminova {
 		return is_string( $v ) && preg_match( '/^#[0-9a-f]{6}$/i', $v ) ? strtolower( $v ) : '';
 	}
 
+	// Keep custom accents readable both as text and as a button background.
+	public static function accessible_accent( string $hex, string $background, string $towards ): string {
+		$channels     = array_map( 'hexdec', str_split( substr( $hex, 1 ), 2 ) );
+		$target       = array_map( 'hexdec', str_split( substr( $towards, 1 ), 2 ) );
+		$bg           = array_map( 'hexdec', str_split( substr( $background, 1 ), 2 ) );
+		$luminance    = static function ( array $rgb ): float {
+			$linear = array_map(
+				static function ( $channel ) {
+					$v = $channel / 255;
+					return $v <= 0.04045 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 );
+				},
+				$rgb
+			);
+			return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
+		};
+		$bg_luminance = $luminance( $bg );
+		for ( $step = 0; $step <= 100; ++$step ) {
+			$rgb = array();
+			foreach ( $channels as $i => $value ) {
+				$rgb[] = (int) round( $value + ( $target[ $i ] - $value ) * $step / 100 );
+			}
+			$lum = $luminance( $rgb );
+			if ( ( max( $lum, $bg_luminance ) + 0.05 ) / ( min( $lum, $bg_luminance ) + 0.05 ) >= 4.5 ) {
+				return sprintf( '#%02x%02x%02x', ...$rgb );
+			}
+		}
+		return $towards;
+	}
+
 	public static function is_dark( $meta ): bool {
 		return $meta !== 'light';
 	}
@@ -67,10 +96,13 @@ class Adminova {
 			return;
 		}
 		wp_enqueue_style( 'adminova', ADMINOVA_URL . 'assets/admin.css', array(), ADMINOVA_VERSION );
+		wp_enqueue_style( 'adminova-adjustments', ADMINOVA_URL . 'assets/admin-adjustments.css', array( 'adminova' ), ADMINOVA_VERSION );
 		wp_enqueue_script( 'adminova', ADMINOVA_URL . 'assets/admin.js', array( 'jquery', 'heartbeat' ), ADMINOVA_VERSION, true );
 		$accent = self::sanitize_accent( get_user_meta( get_current_user_id(), 'adminova_accent', true ) );
 		if ( $accent ) {
-			wp_add_inline_style( 'adminova', "body.adminova,body.adminova.adminova-dark{--adminova-accent:$accent}" );
+			$light = self::accessible_accent( $accent, '#ffffff', '#000000' );
+			$dark  = self::accessible_accent( $accent, '#1a1d27', '#ffffff' );
+			wp_add_inline_style( 'adminova', "body.adminova{--adminova-accent:$light;--adminova-accent-fill:$light}body.adminova.adminova-dark{--adminova-accent:$dark;--adminova-accent-fill:$light}" );
 		}
 		$woo = function_exists( 'wc_get_orders' );
 		wp_localize_script(

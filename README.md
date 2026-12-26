@@ -27,16 +27,19 @@ Back up the site, then Plugins > Add New > Upload `adminova.zip` (build it with 
 - Can't reach the admin? Add `define('ADMINOVA_DISABLE', true);` to `wp-config.php`.
 
 ## Dev
-Three layers of tests, from fastest to most realistic:
+Four layers of tests, from fastest to most realistic:
 
 | Command | What it runs | Needs |
 |---|---|---|
 | `composer test:unit` | pure logic (parsing, sanitising, maths) with a few hand-written stubs | PHP 8.3+ |
 | `composer test:monkey` | handlers, permissions and rendering with WordPress/WooCommerce mocked (Brain Monkey + Mockery) | PHP 8.3+ |
 | `composer test:integration` | the same flows against real WordPress + WooCommerce in `wp-env` | Docker, Node |
+| `npm run test:e2e` | browser login, dashboard, quick search, theme and feature settings | running `wp-env`, Playwright Chromium |
 
 `composer test` runs the first two. Also `composer lint` (PHPCS, WordPress standards) and `composer analyse` (PHPStan).
 First time: `composer install && composer install -d tools/phpunit9 && npm install`, then `npm run env:start` before `composer test:integration`.
+Install the browser once with `npx playwright install chromium`. The local site is at http://localhost:8899/wp-admin/ (wp-env defaults: `admin` / `password`). E2E uses this disposable development site and restores settings it changes; use `WP_BASE_URL`, `WP_USER`, and `WP_PASSWORD` to target another dedicated test site.
+
 The integration suite runs on PHPUnit 9.6 (`tools/phpunit9`) because the WordPress test library does not support newer PHPUnit yet.
 The WordPress test library and a `wp-tests-config.php` are normally provided by `wp-env`; if `wp-env start` stops after the database on your machine, see `tests/integration/README.md`.
 

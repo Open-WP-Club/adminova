@@ -6,12 +6,18 @@
 	if (toggle) {
 		toggle.addEventListener('click', function (e) {
 			e.preventDefault();
+			if (toggle.dataset.saving) return;
 			var dark = document.body.classList.toggle('adminova-dark');
 			var f = new FormData();
+			toggle.dataset.saving = '1';
 			f.append('action', 'adminova_set_theme');
 			f.append('nonce', cfg.nonce);
 			f.append('theme', dark ? 'dark' : 'light');
-			fetch(cfg.ajax, { method: 'POST', body: f, credentials: 'same-origin' });
+			fetch(cfg.ajax, { method: 'POST', body: f, credentials: 'same-origin' })
+				.then(function (response) { if (!response.ok) throw new Error('Theme could not be saved'); return response.json(); })
+				.then(function (result) { if (!result.success) throw new Error('Theme could not be saved'); })
+				.catch(function () { document.body.classList.toggle('adminova-dark', !dark); })
+				.finally(function () { delete toggle.dataset.saving; });
 		});
 	}
 
@@ -115,6 +121,8 @@
 		if (!host) {
 			host = document.createElement('div');
 			host.id = 'adminova-toasts';
+			host.setAttribute('role', 'status');
+			host.setAttribute('aria-live', 'polite');
 			document.body.appendChild(host);
 		}
 		var a = document.createElement('a');

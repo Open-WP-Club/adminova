@@ -53,6 +53,7 @@ class Adminova_Settings {
 	public static function render(): void {
 		echo '<div class="wrap"><h1>Adminova</h1><form method="post" action="options.php">';
 		settings_fields( 'adminova' );
+		echo '<input type="hidden" name="adminova_features[_present]" value="1">';
 		echo '<table class="form-table">';
 		foreach ( self::labels() as $slug => $l ) {
 			printf(

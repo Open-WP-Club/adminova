@@ -148,3 +148,39 @@ body.adminova.adminova-dark {
 .adminova-notes input[type=number] { width: 90px; }
 .adminova-notes input[type=text] { flex: 1; min-width: 140px; }
 #adminova_overview li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* WordPress and WooCommerce set explicit light-theme text colours on these
+   elements, so inheriting the body colour alone does not make them readable. */
+body.adminova.adminova-dark #adminmenu .wp-menu-name,
+body.adminova.adminova-dark .postbox h3,
+body.adminova.adminova-dark .postbox h4,
+body.adminova.adminova-dark .form-table th,
+body.adminova.adminova-dark .form-table td,
+body.adminova.adminova-dark .dashboard-widget-finish-setup__title {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #adminmenu .wp-submenu .wp-menu-name { color: inherit; }
+body.adminova.adminova-dark .dashboard-widget-finish-setup__description,
+body.adminova.adminova-dark .postbox .description,
+body.adminova.adminova-dark .form-table .description,
+body.adminova.adminova-dark #footer-left,
+body.adminova.adminova-dark #footer-upgrade {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .postbox .handle-actions button,
+body.adminova.adminova-dark .postbox .handle-actions .toggle-indicator:before {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .postbox .handle-actions button:hover,
+body.adminova.adminova-dark .postbox .handle-actions button:focus {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark input::placeholder,
+body.adminova.adminova-dark textarea::placeholder { color: var(--adminova-muted); opacity: 1; }
+body.adminova.adminova-dark #dashboard-widgets h3,
+body.adminova.adminova-dark #dashboard-widgets h4 {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #dashboard-widgets .dashboard-widget-finish-setup__content p {
+	color: var(--adminova-muted);
+}

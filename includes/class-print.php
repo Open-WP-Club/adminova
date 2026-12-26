@@ -4,8 +4,12 @@ defined( 'ABSPATH' ) || exit;
 // Bulk action "Print order slips": one printable page with a slip per selected order.
 class Adminova_Print {
 	public static function hooks(): void {
-		Adminova_Bulk::register( 'adminova_print', __( 'Print order slips', 'adminova' ) );
+		add_action( 'init', array( self::class, 'register_bulk_action' ) );
 		add_action( 'admin_post_adminova_print', array( self::class, 'page' ) );
+	}
+
+	public static function register_bulk_action(): void {
+		Adminova_Bulk::register( 'adminova_print', __( 'Print order slips', 'adminova' ) );
 	}
 
 	public static function page(): void {
