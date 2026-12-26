@@ -1,0 +1,73 @@
+/* Keep the WordPress welcome panel and its actions, with surfaces that follow
+   the selected Adminova theme. The layout also works with older WP markup. */
+body.adminova #welcome-panel {
+	background: var(--adminova-surface);
+	border: 1px solid var(--adminova-border);
+	border-radius: 8px;
+	box-shadow: none;
+	overflow: hidden;
+}
+body.adminova #welcome-panel .welcome-panel-content { min-height: 0; }
+body.adminova #welcome-panel .welcome-panel-header-wrap { background: #1d2327; }
+body.adminova #welcome-panel .welcome-panel-header {
+	padding: 32px 48px 40px;
+	color: #fff;
+}
+body.adminova #welcome-panel .welcome-panel-header h2 {
+	color: #fff;
+	font-size: clamp(26px, 2.4vw, 36px);
+	line-height: 1.2;
+}
+body.adminova #welcome-panel .welcome-panel-header p { font-size: 15px; }
+body.adminova #wpbody-content #welcome-panel .welcome-panel-header a,
+body.adminova #wpbody-content #welcome-panel .welcome-panel-close,
+body.adminova #welcome-panel .welcome-panel-close::before { color: #fff; }
+body.adminova #wpbody-content #welcome-panel .welcome-panel-header a:hover,
+body.adminova #wpbody-content #welcome-panel .welcome-panel-close:hover,
+body.adminova #welcome-panel .welcome-panel-close:hover::before { color: #dbeafe; }
+body.adminova #welcome-panel .welcome-panel-header a:focus-visible,
+body.adminova #welcome-panel .welcome-panel-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body.adminova #welcome-panel .welcome-panel-column-container {
+	background: var(--adminova-surface);
+	border: 0;
+	border-top: 1px solid var(--adminova-border);
+	gap: 24px;
+	padding: 28px 32px;
+}
+body.adminova #welcome-panel .welcome-panel-column { gap: 16px; }
+body.adminova #welcome-panel .welcome-panel-column h3 {
+	color: var(--adminova-text);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+body.adminova #welcome-panel .welcome-panel-column p {
+	color: var(--adminova-text);
+	font-size: 13px;
+	line-height: 1.55;
+	margin: 8px 0 12px;
+}
+body.adminova #welcome-panel .welcome-panel-column a { font-size: 13px; }
+body.adminova #welcome-panel .welcome-panel-column > svg { flex: none; }
+@media (max-width: 782px) {
+	body.adminova #welcome-panel .welcome-panel-header { padding: 28px 32px 32px; }
+	body.adminova #welcome-panel .welcome-panel-column-container { gap: 24px; padding: 24px; }
+}
+@media (max-width: 480px) {
+	body.adminova #welcome-panel .welcome-panel-header { padding: 28px 20px; }
+	body.adminova #welcome-panel .welcome-panel-column-container { padding: 20px; }
+}
+@media (max-width: 782px) {
+	body.adminova #welcome-panel .welcome-panel-header { padding-right: 48px; }
+	body.adminova #welcome-panel .welcome-panel-close {
+		justify-content: center;
+		text-indent: 0;
+		font-size: 0;
+	}
+	body.adminova #welcome-panel .welcome-panel-close::before {
+		position: static;
+		text-indent: 0;
+		font-size: 24px;
+		line-height: 1;
+	}
+}

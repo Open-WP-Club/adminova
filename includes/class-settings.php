@@ -23,7 +23,7 @@ class Adminova_Settings {
 			'restock'   => array( __( 'Restock button for low-stock products', 'adminova' ), '' ),
 			'profit'    => array( __( 'Profit (needs cost prices on products)', 'adminova' ), __( 'Adds a Cost price field to products and a Profit tile.', 'adminova' ) ),
 			'customers' => array( __( 'Customer history on the order screen', 'adminova' ), '' ),
-			'notify'    => array( __( 'New-order email / Telegram message', 'adminova' ), __( 'Set the destinations below.', 'adminova' ) ),
+			'notify'    => array( __( 'New-order notifications', 'adminova' ), __( 'Send new-order updates to the channels selected below.', 'adminova' ) ),
 			'undo'      => array( __( 'Log and undo order status changes', 'adminova' ), '' ),
 		);
 	}
@@ -51,22 +51,41 @@ class Adminova_Settings {
 	}
 
 	public static function render(): void {
-		echo '<div class="wrap"><h1>Adminova</h1><form method="post" action="options.php">';
+		$labels = self::labels();
+		$groups = array(
+			array( __( 'Appearance and navigation', 'adminova' ), __( 'Choose how the admin looks and how you move around it.', 'adminova' ), array( 'skin', 'palette' ) ),
+			array( __( 'Dashboard and store overview', 'adminova' ), __( 'Keep useful store information and actions close at hand.', 'adminova' ), array( 'dashboard', 'shortcuts', 'alerts', 'notes', 'restock', 'profit' ) ),
+			array( __( 'Orders and customers', 'adminova' ), __( 'Tools for managing orders and customer information.', 'adminova' ), array( 'print', 'export', 'filters', 'customers', 'undo' ) ),
+			array( __( 'Notifications', 'adminova' ), __( 'Choose whether to send messages when a new order arrives.', 'adminova' ), array( 'notify' ) ),
+		);
+
+		echo '<div class="wrap adminova-settings"><h1>' . esc_html__( 'Adminova settings', 'adminova' ) . '</h1>';
+		echo '<p class="adminova-settings-intro">' . esc_html__( 'Choose the tools you want to use in your WordPress dashboard. Changes apply after you save.', 'adminova' ) . '</p>';
+		echo '<form method="post" action="options.php">';
 		settings_fields( 'adminova' );
 		echo '<input type="hidden" name="adminova_features[_present]" value="1">';
-		echo '<table class="form-table">';
-		foreach ( self::labels() as $slug => $l ) {
-			printf(
-				'<tr><th scope="row">%s</th><td><label><input type="checkbox" name="%s[%s]" value="1" %s> %s</label></td></tr>',
-				esc_html( $l[0] ),
-				esc_attr( Adminova_Features::OPTION ),
-				esc_attr( $slug ),
-				checked( Adminova_Features::enabled( $slug ), true, false ),
-				esc_html( $l[1] )
-			);
+		foreach ( $groups as $group ) {
+			echo '<section class="adminova-settings-section">';
+			printf( '<h2>%s</h2><p class="description">%s</p>', esc_html( $group[0] ), esc_html( $group[1] ) );
+			echo '<table class="form-table" role="presentation"><tbody>';
+			foreach ( $group[2] as $slug ) {
+				$l = $labels[ $slug ];
+				printf(
+					'<tr><th scope="row">%1$s</th><td><label for="adminova-feature-%2$s"><input id="adminova-feature-%2$s" type="checkbox" name="%3$s[%2$s]" value="1" aria-label="%7$s" %4$s> <span>%5$s</span></label>%6$s</td></tr>',
+					esc_html( $l[0] ),
+					esc_attr( $slug ),
+					esc_attr( Adminova_Features::OPTION ),
+					checked( Adminova_Features::enabled( $slug ), true, false ),
+					esc_html__( 'Enabled', 'adminova' ),
+					$l[1] ? '<p class="description">' . esc_html( $l[1] ) . '</p>' : '',
+					esc_attr( $l[0] )
+				);
+			}
+			if ( in_array( 'notify', $group[2], true ) ) {
+				do_action( 'adminova_settings_fields' );
+			}
+			echo '</tbody></table></section>';
 		}
-		do_action( 'adminova_settings_fields' );
-		echo '</table>';
 		submit_button();
 		echo '</form>';
 		do_action( 'adminova_settings_page' );

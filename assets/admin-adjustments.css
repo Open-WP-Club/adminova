@@ -89,3 +89,9 @@ body.adminova:not(.adminova-dark) #wpadminbar li:hover > .ab-item .ab-icon svg,
 body.adminova:not(.adminova-dark) #wpadminbar li.hover > .ab-item .ab-icon svg {
 	color: var(--adminova-accent);
 }
+body.adminova #adminova-palette li.on,
+body.adminova #adminova-palette li:hover,
+body.adminova #adminova-toasts a {
+	background: var(--adminova-accent-fill, #4f46e5);
+	color: #fff;
+}

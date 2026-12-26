@@ -1,0 +1,67 @@
+/* WordPress admin surfaces that define their own light colours. */
+body.adminova.adminova-dark .wp-filter {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+	box-shadow: none;
+}
+body.adminova.adminova-dark .wp-filter .view-switch a::before,
+body.adminova.adminova-dark .wp-filter .filter-links a { color: var(--adminova-muted); }
+body.adminova.adminova-dark .wp-filter .view-switch a.current::before,
+body.adminova.adminova-dark .wp-filter .filter-links .current { color: var(--adminova-accent); }
+body.adminova.adminova-dark .media-list .column-title .filename,
+body.adminova.adminova-dark .media-list .column-title .filename a { color: var(--adminova-muted); }
+
+/* Installed plugin rows have their own active/inactive backgrounds. */
+body.adminova.adminova-dark .plugins .active td,
+body.adminova.adminova-dark .plugins .active th,
+body.adminova.adminova-dark .plugins .inactive td,
+body.adminova.adminova-dark .plugins .inactive th,
+body.adminova.adminova-dark .plugins thead td,
+body.adminova.adminova-dark .plugins tfoot td {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .plugins .active td,
+body.adminova.adminova-dark .plugins .active th { background: #222638; }
+body.adminova.adminova-dark .plugins .plugin-title strong,
+body.adminova.adminova-dark .plugins .plugin-description p { color: var(--adminova-text); }
+body.adminova.adminova-dark .plugins .plugin-version-author-uri { color: var(--adminova-muted); }
+
+/* Theme thumbnails stay unmodified; their surrounding controls follow the skin. */
+body.adminova.adminova-dark .theme-browser .theme,
+body.adminova.adminova-dark .theme-browser .theme .theme-name,
+body.adminova.adminova-dark .theme-browser .theme .theme-actions {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+	box-shadow: none;
+}
+body.adminova.adminova-dark .theme-browser .theme.active .theme-name {
+	background: var(--adminova-accent-fill, #4f46e5);
+	color: #fff;
+}
+body.adminova.adminova-dark .theme-browser .theme .theme-actions { border-color: var(--adminova-border); }
+body.adminova.adminova-dark .theme-overlay .theme-wrap,
+body.adminova.adminova-dark .theme-overlay .theme-header,
+body.adminova.adminova-dark .theme-overlay .theme-actions {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .theme-overlay .theme-name,
+body.adminova.adminova-dark .theme-overlay .theme-description { color: var(--adminova-text); }
+body.adminova.adminova-dark.upload-php .wp-list-table .filename { color: var(--adminova-muted); }
+body.adminova.adminova-dark #screen-meta,
+body.adminova.adminova-dark #screen-meta-links .show-settings {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #screen-meta-links .show-settings::after { color: var(--adminova-muted); }
+body.adminova.adminova-dark .color-option.selected,
+body.adminova.adminova-dark .color-option:hover {
+	background: var(--adminova-border);
+	color: var(--adminova-text);
+}

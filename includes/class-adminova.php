@@ -97,6 +97,11 @@ class Adminova {
 		}
 		wp_enqueue_style( 'adminova', ADMINOVA_URL . 'assets/admin.css', array(), ADMINOVA_VERSION );
 		wp_enqueue_style( 'adminova-adjustments', ADMINOVA_URL . 'assets/admin-adjustments.css', array( 'adminova' ), ADMINOVA_VERSION );
+		wp_enqueue_style( 'adminova-settings', ADMINOVA_URL . 'assets/settings.css', array( 'adminova-adjustments' ), ADMINOVA_VERSION );
+		wp_enqueue_style( 'adminova-welcome', ADMINOVA_URL . 'assets/welcome.css', array( 'adminova-adjustments' ), ADMINOVA_VERSION );
+		wp_enqueue_style( 'adminova-woocommerce-dark', ADMINOVA_URL . 'assets/woocommerce-dark.css', array( 'adminova-adjustments' ), ADMINOVA_VERSION );
+		wp_enqueue_style( 'adminova-core-dark', ADMINOVA_URL . 'assets/core-dark.css', array( 'adminova-adjustments' ), ADMINOVA_VERSION );
+		wp_enqueue_style( 'adminova-editor-dark', ADMINOVA_URL . 'assets/editor-dark.css', array( 'adminova-adjustments' ), ADMINOVA_VERSION );
 		wp_enqueue_script( 'adminova', ADMINOVA_URL . 'assets/admin.js', array( 'jquery', 'heartbeat' ), ADMINOVA_VERSION, true );
 		$accent = self::sanitize_accent( get_user_meta( get_current_user_id(), 'adminova_accent', true ) );
 		if ( $accent ) {

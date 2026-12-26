@@ -1,0 +1,20 @@
+/* Use the familiar WordPress settings layout, with clear sections and roomy controls. */
+.adminova-settings { max-width: 1000px; }
+.adminova-settings-intro { max-width: 72ch; margin: 8px 0 24px; }
+.adminova-settings-section { border-top: 1px solid var(--adminova-border, #dcdcde); padding: 18px 0 4px; }
+.adminova-settings-section h2 { margin: 0 0 6px; padding: 0; font-size: 1.15em; }
+.adminova-settings-section > .description { margin: 0; color: var(--adminova-muted, #50575e); }
+.adminova-settings-section .form-table { margin-top: 8px; }
+.adminova-settings-section .form-table th { width: 260px; }
+.adminova-settings-section .form-table th,
+.adminova-settings-section .form-table td { padding-top: 13px; padding-bottom: 13px; }
+.adminova-settings-section .form-table td label { display: inline-flex; align-items: center; gap: 7px; }
+.adminova-settings-section .form-table td label input[type=checkbox] { margin: 0; }
+.adminova-settings-section .form-table td .description { margin-top: 5px; }
+.adminova-settings-section input.regular-text { max-width: 100%; }
+.adminova-settings .submit { border-top: 1px solid var(--adminova-border, #dcdcde); padding-top: 20px; }
+@media (max-width: 782px) {
+	.adminova-settings-section .form-table th { width: auto; padding-bottom: 4px; }
+	.adminova-settings-section .form-table td { padding-top: 4px; }
+}
+.adminova-settings .adminova-notify-channel { margin: 0 20px 8px 0; }

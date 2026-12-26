@@ -52,6 +52,12 @@ final class AdminovaTest extends TestCase {
 		$this->assertSame($expected, Adminova::sanitize_accent($input));
 	}
 
+	public function test_custom_accents_are_adjusted_for_contrast(): void {
+		$this->assertNotSame('#ffffff', Adminova::accessible_accent('#ffffff', '#ffffff', '#000000'));
+		$this->assertNotSame('#000000', Adminova::accessible_accent('#000000', '#1a1d27', '#ffffff'));
+		$this->assertSame('#4f46e5', Adminova::accessible_accent('#4f46e5', '#ffffff', '#000000'));
+	}
+
 	public function test_dark_is_the_default_and_light_is_opt_in(): void {
 		$this->assertTrue(Adminova::is_dark(''));
 		$this->assertTrue(Adminova::is_dark('dark'));

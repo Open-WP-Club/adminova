@@ -16,11 +16,16 @@ Every extra can be switched on/off in Settings > Adminova; a switched-off extra 
 - Dashboard: quick order note, "Restock" button on low-stock products
 - Profit (off by default): cost price field on products, Profit tile on the dashboard
 - Customer history box on the order screen
-- New-order email / Telegram message (off by default)
+- New-order notifications by email, Telegram and Slack (off by default; channels can be selected independently)
 - Log of recent order status changes with Undo (Settings > Adminova)
 
 ## Install
 Back up the site, then Plugins > Add New > Upload `adminova.zip` (build it with `bin/build-zip.sh`) and activate.
+
+## New-order notifications
+In Settings > Adminova, enable **New-order notifications** and choose one or more delivery channels. Email uses the site administrator address when the destination is blank. Telegram needs a bot token and numeric chat ID; Slack needs an incoming webhook URL for the desired channel. Saved tokens and webhook URLs are not displayed again: leave the field blank to keep it, or enter `-` to clear it. Existing email and Telegram settings keep their previous behavior until channel choices are saved.
+
+Notifications are triggered when an order first enters processing or on-hold status. Telegram and Slack requests are sent without waiting for a delivery response, so a saved configuration does not confirm delivery. Verify the destination with a real test order after setup.
 
 ## If something looks wrong
 - Deactivate the plugin: the stock admin comes back.

@@ -184,3 +184,19 @@ body.adminova.adminova-dark #dashboard-widgets h4 {
 body.adminova.adminova-dark #dashboard-widgets .dashboard-widget-finish-setup__content p {
 	color: var(--adminova-muted);
 }
+/* Keep quick-action icons centered and give dashboard sections breathing room. */
+#adminova_overview .adminova-actions .dashicons {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 1;
+	margin: 0;
+	flex: 0 0 20px;
+}
+#adminova_overview .adminova-actions .dashicons::before { line-height: 1; }
+#dashboard-widgets #adminova_overview h4 { margin: 22px 0 10px; }
+#adminova_overview .adminova-chart { display: block; }
+#adminova_overview .adminova-notes { margin-bottom: 4px; }

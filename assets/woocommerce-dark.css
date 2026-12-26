@@ -1,0 +1,392 @@
+/* WooCommerce's classic screens and React surfaces use their own light colours.
+   Keep the overrides scoped to the dark Adminova skin and WooCommerce UI. */
+body.adminova.adminova-dark .woocommerce-layout__header,
+body.adminova.adminova-dark .woocommerce-layout__header-wrapper,
+body.adminova.adminova-dark .wrap.woocommerce #mainform {
+	background: var(--adminova-bg);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout__header {
+	border-bottom: 1px solid var(--adminova-border);
+}
+body.adminova.adminova-dark .woocommerce-layout__header .components-button,
+body.adminova.adminova-dark .woocommerce-layout__header .components-button svg,
+body.adminova.adminova-dark .woocommerce-layout__header-heading {
+	color: var(--adminova-text);
+	fill: currentColor;
+}
+body.adminova.adminova-dark .wrap.woocommerce .nav-tab-wrapper,
+body.adminova.adminova-dark .wrap.woocommerce .woo-nav-tab-wrapper {
+	border-color: var(--adminova-border);
+}
+body.adminova.adminova-dark .wrap.woocommerce .nav-tab {
+	background: transparent;
+	border-color: transparent;
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .wrap.woocommerce .nav-tab-active {
+	border-bottom-color: var(--adminova-accent);
+	color: var(--adminova-accent);
+}
+body.adminova.adminova-dark .wrap.woocommerce #mainform h2,
+body.adminova.adminova-dark .wrap.woocommerce #mainform h3,
+body.adminova.adminova-dark .wrap.woocommerce #mainform label,
+body.adminova.adminova-dark .wrap.woocommerce #mainform p,
+body.adminova.adminova-dark .wrap.woocommerce #mainform legend {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .wrap.woocommerce #mainform .description,
+body.adminova.adminova-dark .wrap.woocommerce #mainform .woocommerce-help-tip {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .select2-container--default .select2-selection,
+body.adminova.adminova-dark .select2-dropdown,
+body.adminova.adminova-dark .select2-container--default .select2-search--dropdown .select2-search__field {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .select2-container--default .select2-selection--single .select2-selection__rendered,
+body.adminova.adminova-dark .select2-results__option {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .select2-container--default .select2-results__option[aria-selected=true] {
+	background: var(--adminova-border);
+}
+body.adminova.adminova-dark .select2-container--default .select2-results__option--highlighted[aria-selected] {
+	background: var(--adminova-accent-fill, #4f46e5);
+	color: #fff;
+}
+body.adminova.adminova-dark .marketplace-suggestion-container p,
+body.adminova.adminova-dark .woocommerce-task-progress-header p,
+body.adminova.adminova-dark .woocommerce-product-recommendations__desc {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .woocommerce-task-products__title {
+	color: var(--adminova-text);
+}
+/* Dashboard and setup cards are kept consistent as a whole; their child text,
+   links, and interactive states must change with the surface. */
+body.adminova.adminova-dark .woocommerce-layout .components-card,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-list__item,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-experimental-list__item {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout .components-card h1,
+body.adminova.adminova-dark .woocommerce-layout .components-card h2,
+body.adminova.adminova-dark .woocommerce-layout .components-card h3,
+body.adminova.adminova-dark .woocommerce-layout .components-card .components-text,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-list__item-title,
+body.adminova.adminova-dark .woocommerce-layout .printful-sponsored__text {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout .components-card p,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-list__item-content,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-task__estimated-time {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-task-list__item-title,
+body.adminova.adminova-dark .woocommerce-layout .components-button.is-link {
+	color: var(--adminova-accent);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-list__item:hover,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-experimental-list__item:hover,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-experimental-list__item.is-active {
+	background: var(--adminova-border);
+}
+body.adminova.adminova-dark .woocommerce-layout .components-card .components-button.is-primary {
+	background: var(--adminova-accent-fill, #4f46e5);
+	color: #fff;
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-badge {
+	background: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout__header svg path:not([fill="none"]) {
+	fill: currentColor;
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-product-recommendations__desc {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-task-products__button-view-less-product-types {
+	color: var(--adminova-accent);
+}
+
+/* Classic product and order editors. */
+body.adminova.adminova-dark #order_data .order_data_column h3,
+body.adminova.adminova-dark #order_data .order_data_column label,
+body.adminova.adminova-dark #order_data .order_data_column strong {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #order_data .none_set,
+body.adminova.adminova-dark #woocommerce-order-notes .no-items,
+body.adminova.adminova-dark #order_data .edit_address {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .select2-container--default .select2-selection__placeholder {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark #woocommerce-order-items .woocommerce_order_items_wrapper,
+body.adminova.adminova-dark #woocommerce-order-items table.woocommerce_order_items,
+body.adminova.adminova-dark #woocommerce-order-items table.woocommerce_order_items th,
+body.adminova.adminova-dark #woocommerce-order-items table.woocommerce_order_items td,
+body.adminova.adminova-dark #woocommerce-order-items .wc-order-data-row,
+body.adminova.adminova-dark #postcustomstuff #newmeta,
+body.adminova.adminova-dark #postcustomstuff #newmeta th,
+body.adminova.adminova-dark #postcustomstuff #newmeta td,
+body.adminova.adminova-dark #product_catdiv .tabs-panel,
+body.adminova.adminova-dark #product_catdiv .category-tabs li.tabs,
+body.adminova.adminova-dark #woocommerce-product-data .panel-wrap.product_data,
+body.adminova.adminova-dark #woocommerce-product-data ul.product_data_tabs {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #woocommerce-order-items table.woocommerce_order_items th,
+body.adminova.adminova-dark #product_catdiv .category-tabs li.tabs a,
+body.adminova.adminova-dark #woocommerce-product-data .woocommerce_options_panel label {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #woocommerce-product-data ul.product_data_tabs li.active a,
+body.adminova.adminova-dark #woocommerce-product-data ul.product_data_tabs li a:hover {
+	background: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark #woocommerce-product-data ul.product_data_tabs li {
+	border-color: var(--adminova-border);
+}
+/* The rich-text canvas is intentionally light, like the unstyled content it edits. */
+body.adminova.adminova-dark #post-status-info {
+	color: #50575e;
+}
+body.adminova.adminova-dark #major-publishing-actions {
+	background: var(--adminova-bg);
+	border-color: var(--adminova-border);
+}
+
+/* Analytics summaries and charts. */
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-summary,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-summary__item,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-summary__item .components-text,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-analytics-import-status-bar__value,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-analytics-import-status-bar-wrapper__label {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-summary__item-delta {
+	background: var(--adminova-border);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-analytics-import-status-bar__label,
+body.adminova.adminova-dark .woocommerce-layout .d3-chart__empty-message {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark.post-type-product #titlediv #title {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.post-type-product #title-prompt-text {
+	color: var(--adminova-muted);
+}
+
+/* Embedded WooCommerce settings use a separate shell from the classic admin. */
+body.adminova.adminova-dark #wpbody,
+body.adminova.adminova-dark #wpbody-content,
+body.adminova.adminova-dark .woocommerce-embedded-layout__primary,
+body.adminova.adminova-dark .wrap.woocommerce .woo-nav-tab-wrapper {
+	background: var(--adminova-bg);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .settings-payment-gateways__header-title,
+body.adminova.adminova-dark .settings-payment-gateways .woocommerce-list__item-title,
+body.adminova.adminova-dark .settings-payment-gateways .woocommerce-official-extension-badge,
+body.adminova.adminova-dark .settings-payment-gateways .components-button:not(.is-primary) {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .settings-payment-gateways__header-select-container,
+body.adminova.adminova-dark .settings-payment-gateways .woocommerce-list__item,
+body.adminova.adminova-dark .settings-payment-gateways .components-country-select-control__menu {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .settings-payment-gateways .woocommerce-list__item-content,
+body.adminova.adminova-dark .settings-payment-gateways .components-country-select-control__label {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark .settings-payment-gateways svg { fill: currentColor; }
+body.adminova.adminova-dark .settings-payment-gateways .woocommerce-list__item:hover { background: var(--adminova-border); }
+body.adminova.adminova-dark .settings-payment-gateways .components-button.is-primary { background: var(--adminova-accent-fill, #4f46e5); color: #fff; }
+
+/* Shipping zones and email tables are WooCommerce tables, not WP list tables. */
+body.adminova.adminova-dark .wrap.woocommerce table.widefat,
+body.adminova.adminova-dark .wrap.woocommerce table.widefat th,
+body.adminova.adminova-dark .wrap.woocommerce table.widefat td {
+	background-color: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zones-blank-state,
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zones-blank-state li {
+	color: var(--adminova-text);
+}
+
+/* Marketing recommendations appear outside WooCommerce's usual layout wrapper. */
+body.adminova.adminova-dark.post-type-shop_coupon .components-card {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.post-type-shop_coupon .components-card h2,
+body.adminova.adminova-dark.post-type-shop_coupon .components-card h3,
+body.adminova.adminova-dark.post-type-shop_coupon .components-card h4,
+body.adminova.adminova-dark.post-type-shop_coupon .components-card strong,
+body.adminova.adminova-dark.post-type-shop_coupon .components-card a {
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.post-type-shop_coupon .components-card p,
+body.adminova.adminova-dark.post-type-shop_coupon .components-card .components-text {
+	color: var(--adminova-muted);
+}
+body.adminova.adminova-dark #wpcontent { background: var(--adminova-bg); }
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zones-blank-state p,
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zones-blank-state li,
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zone-method-blank-state p,
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zone-method-blank-state li {
+	color: var(--adminova-text);
+	text-shadow: none;
+}
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zones-blank-state::before,
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zone-method-blank-state::before { color: var(--adminova-border); }
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zones td li,
+body.adminova.adminova-dark .wrap.woocommerce .wc-shipping-zone-worldwide::before { color: var(--adminova-text); }
+body.adminova.adminova-dark.post-type-shop_coupon .components-card h2.components-text,
+body.adminova.adminova-dark.post-type-shop_coupon .components-card h3.components-text { color: var(--adminova-text); }
+
+/* Activity and analytics controls also have independent light surfaces. */
+body.adminova.adminova-dark .woocommerce-layout__activity-panel-wrapper,
+body.adminova.adminova-dark .woocommerce-inbox-message,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-dropdown-button,
+body.adminova.adminova-dark .woocommerce-layout [id^="woocommerce-legend-"] button,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart__filters select {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-inbox-message h2,
+body.adminova.adminova-dark .woocommerce-inbox-message h3,
+body.adminova.adminova-dark .woocommerce-inbox-message p { color: var(--adminova-text); }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-dropdown-button svg { fill: currentColor; }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart__header select,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart__header .components-button:not(.is-primary),
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart__header .components-select-control__input {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark table.wc_status_table mark.yes,
+body.adminova.adminova-dark table.wc_status_table mark.yes code { color: #86efac; }
+body.adminova.adminova-dark table.wc_status_table mark.no { color: #fca5a5; }
+
+/* Shared WooCommerce design tokens: neutral surfaces, content and borders. */
+body.adminova.adminova-dark .woocommerce-layout,
+body.adminova.adminova-dark .woocommerce-embedded-layout__primary,
+body.adminova.adminova-dark .wc-sales-readiness {
+	--wpds-color-background-surface-neutral: var(--adminova-bg);
+	--wpds-color-background-surface-neutral-weak: var(--adminova-bg);
+	--wpds-color-background-surface-neutral-strong: var(--adminova-surface);
+	--wpds-color-foreground-content-neutral: var(--adminova-text);
+	--wpds-color-foreground-content-neutral-weak: var(--adminova-muted);
+	--wpds-color-foreground-interactive-neutral: var(--adminova-text);
+	--wpds-color-foreground-interactive-neutral-weak: var(--adminova-muted);
+	--wpds-color-stroke-surface-neutral: var(--adminova-border);
+	--wpds-color-stroke-surface-neutral-weak: var(--adminova-border);
+	--wpds-color-stroke-interactive-neutral: var(--adminova-border);
+}
+/* AI shopping settings use their own components outside the main WC layout. */
+body.adminova.adminova-dark .wc-sales-readiness-card {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .wc-sales-readiness-card__title,
+body.adminova.adminova-dark .wc-sales-readiness-card [class*="__body-md"] { color: var(--adminova-text); }
+body.adminova.adminova-dark .wc-sales-readiness .wc-sales-readiness__muted { color: var(--adminova-muted); }
+body.adminova.adminova-dark .wc-sales-readiness .components-button.is-primary { background: var(--adminova-accent-fill, #4f46e5); color: #fff; }
+
+/* Blueprint upload and export controls. */
+body.adminova.adminova-dark .blueprint-settings-slotfill h3,
+body.adminova.adminova-dark .blueprint-settings-slotfill h4,
+body.adminova.adminova-dark .blueprint-settings-export-group,
+body.adminova.adminova-dark .blueprint-settings-export-group .woocommerce-collapsible-content__toggle { color: var(--adminova-text); }
+body.adminova.adminova-dark .blueprint-upload-form,
+body.adminova.adminova-dark .blueprint-upload-field {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .blueprint-upload-form p,
+body.adminova.adminova-dark .blueprint-upload-max-size,
+body.adminova.adminova-dark .blueprint-settings-export-group-item-count { color: var(--adminova-muted); }
+body.adminova.adminova-dark .blueprint-settings-slotfill svg { fill: currentColor; }
+body.adminova.adminova-dark .blueprint-settings-export-group { border-color: var(--adminova-border); }
+
+/* Analytics tables and empty states are reused across all report pages. */
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__table,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__header,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__item,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table.is-empty {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__header button,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__header span { color: var(--adminova-text); }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__empty,
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__empty-message { color: var(--adminova-muted); }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart__interval-select .components-input-control__backdrop { border-color: var(--adminova-border); background: transparent; }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-chart__interval-select svg { color: var(--adminova-text); }
+body.adminova.adminova-dark.woocommerce_page_wc-settings.woocommerce-settings-ai-tools-tab #wpbody,
+body.adminova.adminova-dark.woocommerce_page_wc-settings.woocommerce-settings-ai-tools-tab #mainform { background-color: var(--adminova-bg); }
+body.adminova.adminova-dark .blueprint-settings-slotfill .woocommerce-collapsible-content__toggle span,
+body.adminova.adminova-dark .blueprint-settings-slotfill .woocommerce-collapsible-content__toggle svg { color: var(--adminova-text); fill: currentColor; }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-table__empty-item { color: var(--adminova-muted); }
+/* Shared inputs, notices and tours used by WC's newer settings screens. */
+body.adminova.adminova-dark .wc-sales-readiness input:not([type]),
+body.adminova.adminova-dark .wc-sales-readiness input[type=text] {
+	background: var(--adminova-bg);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .wc-sales-readiness [class*="__notice"][class*="__is-warning"] {
+	background: #403116;
+	border-color: #b98531;
+	color: #ffe2a6;
+}
+body.adminova.adminova-dark .wc-sales-readiness [class*="__notice"][class*="__is-warning"] p,
+body.adminova.adminova-dark .wc-sales-readiness [class*="__notice"][class*="__is-warning"] span { color: #ffe2a6; }
+body.adminova.adminova-dark .wc-sales-readiness [class*="__notice"][class*="__is-warning"] .components-button { color: #ffe2a6; border-color: #b98531; }
+body.adminova.adminova-dark .woocommerce-tour-kit-step,
+body.adminova.adminova-dark .woocommerce-pagination {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-tour-kit-step h2,
+body.adminova.adminova-dark .woocommerce-tour-kit-step p,
+body.adminova.adminova-dark .woocommerce-tour-kit-step .components-button:not(.is-primary),
+body.adminova.adminova-dark .woocommerce-pagination label,
+body.adminova.adminova-dark .woocommerce-pagination span { color: var(--adminova-text); }
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-select-control__control {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark .woocommerce-layout .woocommerce-select-control__control.is-disabled { color: var(--adminova-muted); }

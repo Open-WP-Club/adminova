@@ -1,0 +1,144 @@
+/* The editor chrome follows Adminova; the post canvas and its iframe remain
+   controlled by the active site's theme so content retains its real colours. */
+body.adminova.adminova-dark.block-editor-page {
+	--wpds-color-background-surface-neutral: var(--adminova-bg);
+	--wpds-color-background-surface-neutral-weak: var(--adminova-bg);
+	--wpds-color-background-surface-neutral-strong: var(--adminova-surface);
+	--wpds-color-foreground-content-neutral: var(--adminova-text);
+	--wpds-color-foreground-content-neutral-weak: var(--adminova-muted);
+	--wpds-color-foreground-interactive-neutral: var(--adminova-text);
+	--wpds-color-foreground-interactive-neutral-weak: var(--adminova-muted);
+	--wpds-color-stroke-surface-neutral: var(--adminova-border);
+	--wpds-color-stroke-surface-neutral-weak: var(--adminova-border);
+	--wpds-color-stroke-interactive-neutral: var(--adminova-border);
+}
+body.adminova.adminova-dark.block-editor-page .editor-header,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__sidebar,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__secondary-sidebar,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__footer,
+body.adminova.adminova-dark.block-editor-page .components-panel,
+body.adminova.adminova-dark.block-editor-page .components-panel__body,
+body.adminova.adminova-dark.block-editor-page .components-popover__content,
+body.adminova.adminova-dark.block-editor-page .components-modal__content,
+body.adminova.adminova-dark.block-editor-page .components-menu-group,
+body.adminova.adminova-dark.block-editor-page .block-editor-block-toolbar,
+body.adminova.adminova-dark.block-editor-page .block-editor-inserter__popover .components-popover__content {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.block-editor-page .editor-header,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__sidebar,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__secondary-sidebar,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__footer,
+body.adminova.adminova-dark.block-editor-page .components-panel__body,
+body.adminova.adminova-dark.block-editor-page .components-panel__row,
+body.adminova.adminova-dark.block-editor-page .components-menu-group { border-color: var(--adminova-border); }
+body.adminova.adminova-dark.block-editor-page .editor-header .components-button:not(.is-primary),
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__sidebar .components-button:not(.is-primary),
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__secondary-sidebar .components-button:not(.is-primary),
+body.adminova.adminova-dark.block-editor-page .components-popover__content .components-button:not(.is-primary),
+body.adminova.adminova-dark.block-editor-page .components-modal__content .components-button:not(.is-primary),
+body.adminova.adminova-dark.block-editor-page .components-panel__body-title,
+body.adminova.adminova-dark.block-editor-page .components-panel__body-title button,
+body.adminova.adminova-dark.block-editor-page .components-panel__body label,
+body.adminova.adminova-dark.block-editor-page .components-panel__body h2,
+body.adminova.adminova-dark.block-editor-page .components-panel__body h3,
+body.adminova.adminova-dark.block-editor-page .components-popover__content label,
+body.adminova.adminova-dark.block-editor-page .components-modal__content h1,
+body.adminova.adminova-dark.block-editor-page .components-modal__content h2 { color: var(--adminova-text); }
+body.adminova.adminova-dark.block-editor-page .components-panel__body p,
+body.adminova.adminova-dark.block-editor-page .components-base-control__help,
+body.adminova.adminova-dark.block-editor-page .editor-post-panel__row-label { color: var(--adminova-muted); }
+body.adminova.adminova-dark.block-editor-page .editor-header .components-button:not(.is-primary):hover,
+body.adminova.adminova-dark.block-editor-page .interface-interface-skeleton__sidebar .components-button:not(.is-primary):hover,
+body.adminova.adminova-dark.block-editor-page .components-popover__content .components-button:not(.is-primary):hover,
+body.adminova.adminova-dark.block-editor-page .components-menu-item__button:hover { background: var(--adminova-border); color: var(--adminova-text); }
+body.adminova.adminova-dark.block-editor-page .components-button.is-primary {
+	background: var(--adminova-accent-fill, #4f46e5);
+	color: #fff;
+}
+body.adminova.adminova-dark.block-editor-page .components-input-control__backdrop { border-color: var(--adminova-border); }
+/* Editor panels and inserter are separate surfaces in current WordPress. */
+body.adminova.adminova-dark.block-editor-page .interface-complementary-area,
+body.adminova.adminova-dark.block-editor-page .components-panel__header,
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar,
+body.adminova.adminova-dark.block-editor-page .block-editor-inserter__tip,
+body.adminova.adminova-dark.block-editor-page .editor-document-bar,
+body.adminova.adminova-dark.block-editor-page .editor-layout__toggle-publish-panel {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.block-editor-page .editor-document-bar span,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar__panel-tabs button,
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar button,
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar button span,
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar h2,
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar h3,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar .dataforms-layouts-panel__field-value,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar .editor-post-title__input { color: var(--adminova-text); }
+body.adminova.adminova-dark.block-editor-page .editor-sidebar .dataforms-layouts-panel__field-label,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar [class*="__body-md"],
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar .block-editor-inserter__tip { color: var(--adminova-muted); }
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar .components-input-control__container,
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar .components-search-control,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar .components-input-control__container {
+	background: var(--adminova-bg);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar input,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar input:not([type=checkbox]):not([type=radio]),
+body.adminova.adminova-dark.block-editor-page .editor-sidebar textarea,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar select {
+	background: var(--adminova-bg);
+	color: var(--adminova-text);
+	border-color: var(--adminova-border);
+}
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar button:hover,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar__panel-tabs button:hover { background: var(--adminova-border); }
+body.adminova.adminova-dark.block-editor-page .editor-sidebar__panel-tabs button[aria-selected=true],
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar button[aria-selected=true] { border-color: var(--adminova-accent); }
+body.adminova.adminova-dark.block-editor-page .editor-post-card-panel__title-name { color: var(--adminova-text); }
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar__close-button { background: transparent; color: var(--adminova-text); }
+body.adminova.adminova-dark.block-editor-page .block-editor-tabbed-sidebar input::placeholder,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar input::placeholder,
+body.adminova.adminova-dark.block-editor-page .editor-sidebar textarea::placeholder { color: var(--adminova-muted); opacity: 1; }
+body.adminova.adminova-dark.block-editor-page .components-modal__header {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.block-editor-page .components-modal__content .components-base-control__help,
+body.adminova.adminova-dark.block-editor-page .components-modal__content .components-toggle-control__help { color: var(--adminova-muted); }
+/* The featured-image picker uses WordPress's classic media modal. */
+body.adminova.adminova-dark.block-editor-page .media-modal-content,
+body.adminova.adminova-dark.block-editor-page .media-frame-title,
+body.adminova.adminova-dark.block-editor-page .media-frame-router,
+body.adminova.adminova-dark.block-editor-page .media-frame-menu,
+body.adminova.adminova-dark.block-editor-page .media-frame-content,
+body.adminova.adminova-dark.block-editor-page .media-frame-toolbar,
+body.adminova.adminova-dark.block-editor-page .media-toolbar,
+body.adminova.adminova-dark.block-editor-page .attachments-browser,
+body.adminova.adminova-dark.block-editor-page .media-sidebar,
+body.adminova.adminova-dark.block-editor-page .uploader-inline {
+	background: var(--adminova-surface);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.block-editor-page .media-modal h1,
+body.adminova.adminova-dark.block-editor-page .media-modal h2,
+body.adminova.adminova-dark.block-editor-page .media-modal h3,
+body.adminova.adminova-dark.block-editor-page .media-modal label,
+body.adminova.adminova-dark.block-editor-page .media-modal .media-menu-item,
+body.adminova.adminova-dark.block-editor-page .media-modal .media-router a,
+body.adminova.adminova-dark.block-editor-page .media-modal .media-modal-icon { color: var(--adminova-text); }
+body.adminova.adminova-dark.block-editor-page .media-modal .media-router .active,
+body.adminova.adminova-dark.block-editor-page .media-modal .media-router a:hover {
+	background: var(--adminova-bg);
+	border-color: var(--adminova-border);
+	color: var(--adminova-text);
+}
+body.adminova.adminova-dark.block-editor-page .media-modal .description,
+body.adminova.adminova-dark.block-editor-page .media-modal .upload-instructions,
+body.adminova.adminova-dark.block-editor-page .media-modal .max-upload-size { color: var(--adminova-muted); }

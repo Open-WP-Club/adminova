@@ -30,6 +30,7 @@ final class NotifyTest extends MonkeyTestCase {
 				return array();
 			}
 		);
+		Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
 		Functions\when( 'wc_price' )->alias( fn( $v ) => '<b>' . $v . ' EUR</b>' );
 	}
 
@@ -124,7 +125,47 @@ final class NotifyTest extends MonkeyTestCase {
 				'tg_chat'  => 'abc',
 			)
 		);
-		$this->assertSame( array( 'email' => '', 'tg_token' => '', 'tg_chat' => '' ), $out );
+		$this->assertSame( '', $out['email'] );
+		$this->assertSame( '', $out['tg_token'] );
+		$this->assertSame( '', $out['tg_chat'] );
+		$this->assertSame( '', $out['slack_webhook'] );
+	}
+
+	public function test_slack_only_sends_to_valid_webhook_without_email(): void {
+		$url = 'https://hooks.slack.com/services/T123/B123/Secret123';
+		$this->config = array( 'channels' => array( 'slack' => true, 'email' => false ), 'slack_webhook' => $url );
+		$this->freshOrder();
+		Adminova_Notify::send( 8 );
+		$this->assertSame( array(), $this->mails );
+		$this->assertSame( $url, $this->posts[0][0] );
+		$this->assertSame( 0, $this->posts[0][1]['redirection'] );
+		$this->assertStringContainsString( 'New order #8', json_decode( $this->posts[0][1]['body'], true )['text'] );
+	}
+
+	public function test_no_channels_does_not_send_or_mark_the_order(): void {
+		$this->config = array( 'channels' => array( 'email' => false, 'telegram' => false, 'slack' => false ) );
+		$o = $this->freshOrder();
+		$o->shouldReceive( 'save' )->never();
+		Adminova_Notify::send( 8 );
+		$this->assertSame( array(), $this->mails );
+		$this->assertSame( array(), $this->posts );
+	}
+
+	public function test_webhook_validation_rejects_other_hosts_and_redirect_tricks(): void {
+		$this->assertTrue( Adminova_Notify::valid_slack_webhook( 'https://hooks.slack.com/services/T1/B1/Secret' ) );
+		foreach ( array( 'http://hooks.slack.com/services/T1/B1/Secret', 'https://hooks.slack.com.evil.test/services/T1/B1/Secret', 'https://hooks.slack.com/services/T1/B1/Secret?x=1', 'https://hooks.slack.com:443/services/T1/B1/Secret' ) as $url ) {
+			$this->assertFalse( Adminova_Notify::valid_slack_webhook( $url ) );
+		}
+	}
+
+	public function test_channel_choices_and_secrets_survive_sanitizing_twice(): void {
+		$webhook = 'https://hooks.slack.com/services/T1/B1/Secret';
+		$this->config = array( 'slack_webhook' => $webhook );
+		$out = Adminova_Notify::sanitize( array( 'channels_present' => '1', 'channels' => array( 'slack' => '1' ), 'slack_webhook' => '' ) );
+		$this->assertSame( $webhook, $out['slack_webhook'] );
+		$this->assertSame( array( 'email' => false, 'telegram' => false, 'slack' => true ), $out['channels'] );
+		$this->assertSame( $out, Adminova_Notify::sanitize( $out ) );
+		$this->assertSame( '', Adminova_Notify::sanitize( array( 'slack_webhook' => '-' ) )['slack_webhook'] );
 	}
 
 	public function test_hooks_fire_on_paid_and_on_hold_orders(): void {
