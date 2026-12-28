@@ -48,7 +48,7 @@ Install the browser once with `npx playwright install chromium`. The local site 
 The integration suite runs on PHPUnit 9.6 (`tools/phpunit9`) because the WordPress test library does not support newer PHPUnit yet.
 The WordPress test library and a `wp-tests-config.php` are normally provided by `wp-env`; if `wp-env start` stops after the database on your machine, see `tests/integration/README.md`.
 
-The plugin itself needs PHP 7.4+; the dev tools need PHP 8.3+. WooCommerce 8+ is optional.
+The plugin itself needs PHP 8.2+; the dev tools need PHP 8.3+. WooCommerce 8+ is optional.
 
 Layout: `adminova.php` (bootstrap), `includes/` (one class per file), `assets/`, `tests/{unit,monkey,integration}`, `languages/`, `uninstall.php`.
 
