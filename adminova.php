@@ -6,10 +6,13 @@
  * Version: 0.1.7
  * Author: Open WP Club
  * Author URI: https://github.com/Open-WP-Club
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * License: GPL-2.0-or-later
  * Text Domain: adminova
  * Domain Path: /languages
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires at least: 6.8
+ * Tested up to: 7.1.4
  */
 defined( 'ABSPATH' ) || exit;
 
