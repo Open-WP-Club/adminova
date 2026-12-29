@@ -48,6 +48,15 @@ class Adminova_Settings {
 			)
 		);
 		Adminova_Notify::register_settings();
+		register_setting(
+			'adminova',
+			'adminova_keep_data',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => static fn( $value ): string => 'yes' === $value ? 'yes' : 'no',
+				'default'           => 'no',
+			)
+		);
 	}
 
 	public static function render(): void {
@@ -86,6 +95,17 @@ class Adminova_Settings {
 			}
 			echo '</tbody></table></section>';
 		}
+		echo '<section class="adminova-settings-section">';
+		printf( '<h2>%s</h2>', esc_html__( 'Uninstall', 'adminova' ) );
+		echo '<table class="form-table" role="presentation"><tbody>';
+		printf(
+			'<tr><th scope="row">%1$s</th><td><label for="adminova-keep-data"><input id="adminova-keep-data" type="checkbox" name="adminova_keep_data" value="yes" %2$s> <span>%3$s</span></label><p class="description">%4$s</p></td></tr>',
+			esc_html__( 'Data', 'adminova' ),
+			checked( 'yes', get_option( 'adminova_keep_data' ), false ),
+			esc_html__( 'Keep data when the plugin is deleted', 'adminova' ),
+			esc_html__( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'adminova' )
+		);
+		echo '</tbody></table></section>';
 		submit_button();
 		echo '</form>';
 		do_action( 'adminova_settings_page' );
