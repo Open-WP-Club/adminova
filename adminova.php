@@ -3,7 +3,7 @@
  * Plugin Name: Adminova
  * Description: Modern look and a one-screen overview for the WordPress/WooCommerce admin. Set ADMINOVA_DISABLE in wp-config.php to switch off.
  * Plugin URI: https://github.com/Open-WP-Club/adminova
- * Version: 0.1.7
+ * Version: 0.2.0
  * Author: Open WP Club
  * Author URI: https://github.com/Open-WP-Club
  * Requires PHP: 8.2
@@ -16,7 +16,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADMINOVA_VERSION', '0.1.7' );
+define( 'ADMINOVA_VERSION', '0.2.0' );
 define( 'ADMINOVA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ADMINOVA_URL', plugin_dir_url( __FILE__ ) );
 
