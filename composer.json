@@ -20,7 +20,7 @@
 		"source": "https://github.com/Open-WP-Club/adminova"
 	},
 	"require": {
-		"php": ">=7.4"
+		"php": ">=8.2"
 	},
 	"require-dev": {
 		"brain/monkey": "^2.7",
