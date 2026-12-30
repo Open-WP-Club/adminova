@@ -8,3 +8,5 @@ tools/phpunit9/vendor/
 
 /test-results/
 /playwright-report/
+.DS_Store
+coverage/
