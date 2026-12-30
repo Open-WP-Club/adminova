@@ -15,16 +15,20 @@
 			"role": "Developer"
 		}
 	],
-	"support": {
-		"issues": "https://github.com/Open-WP-Club/adminova/issues",
-		"source": "https://github.com/Open-WP-Club/adminova"
-	},
 	"require": {
 		"php": ">=8.2"
 	},
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "https://github.com/Open-WP-Club/dev-tools",
+			"no-api": true
+		}
+	],
 	"require-dev": {
 		"brain/monkey": "^2.7",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"openwpclub/dev-tools": "^1.1",
 		"php-stubs/woocommerce-stubs": "^10.0 || ^9.0",
 		"phpstan/extension-installer": "^1.4",
 		"phpstan/phpstan": "^2.0",
@@ -37,7 +41,8 @@
 		"sort-packages": true,
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true,
-			"phpstan/extension-installer": true
+			"phpstan/extension-installer": true,
+			"digitalrevolution/php-codesniffer-baseline": true
 		}
 	},
 	"scripts": {
@@ -49,6 +54,13 @@
 		"test:monkey": "phpunit -c phpunit-monkey.xml.dist",
 		"test:integration": "npm run test:integration",
 		"lint": "phpcs",
-		"analyse": "phpstan analyse --memory-limit=1G"
+		"analyse": "phpstan analyse --memory-limit=1G",
+		"check": "owc-check",
+		"post-install-cmd": "test ! -f vendor/bin/owc-hooks || vendor/bin/owc-hooks install",
+		"post-update-cmd": "test ! -f vendor/bin/owc-hooks || vendor/bin/owc-hooks install"
+	},
+	"support": {
+		"issues": "https://github.com/Open-WP-Club/adminova/issues",
+		"source": "https://github.com/Open-WP-Club/adminova"
 	}
 }
